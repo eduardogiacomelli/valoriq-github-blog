@@ -402,8 +402,123 @@
             .central-hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; width: 280px; z-index: 20; }
             .central-hub-info { background-color: white; padding: 1rem; border-radius: 0.75rem; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border: 1px solid var(--border-color); }
             .animation-status { margin-top: 1rem; font-weight: 600; color: var(--wk-text-primary); height: 40px; font-size: 1.1rem; }
+            .reveal { opacity: 0; transform: translateY(12px) scale(.98); transition: opacity .6s ease, transform .6s cubic-bezier(.25,1,.5,1); }
+.reveal.reveal-in { opacity: 1; transform: translateY(0) scale(1); }
+
+.page-card { animation: pageIn .4s cubic-bezier(.25,1,.5,1) both; }
+@keyframes pageIn { from { opacity:.0; transform: translateY(12px) scale(.98);} to { opacity:1; transform:none;} }
+
+.shimmer::before{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(255,255,255,.45) 50%, rgba(0,0,0,0) 100%);
+  transform: translateX(-100%); animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%);} }
+
+.timeline-bar { position: relative; overflow: hidden; }
+.timeline-stripes{
+  position:absolute; inset:0; opacity:.35; pointer-events:none;
+  background-image: repeating-linear-gradient(45deg, #fff 0 10px, transparent 10px 20px);
+  background-size: 200% 100%; animation: move-stripes 2.4s linear infinite;
+}
+@keyframes move-stripes { to { background-position: 200% 0; } }
+
+.event-marker { position:absolute; }
+.event-marker .pulse-ring{
+  position:absolute; left:50%; top:50%;
+  width:3.25rem; height:3.25rem; border-radius:9999px; border:3px solid currentColor;
+  transform: translate(-50%,-50%); opacity:.5; animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse { 0%{ transform:translate(-50%,-50%) scale(.6); opacity:.5}
+  70%{ transform:translate(-50%,-50%) scale(1.2); opacity:0 } 100%{opacity:0}
+}
+
+/* Acessibilidade: reduz animações se o usuário preferir */
+@media (prefers-reduced-motion: reduce){
+  .reveal, .page-card, .timeline-stripes, .pulse-ring, .content-animation { animation:none !important; transition:none !important; }
+}
+  
+
           `}</style>
       );
+      // Hook mínimo para disparar animações quando o bloco entra na viewport
+      const useInView = (options = { threshold: 0.2 }) => {
+        const ref = useRef(null);
+        const [inView, setInView] = useState(false);
+        useEffect(() => {
+          const el = ref.current;
+          if (!el) return;
+          const obs = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) {
+              setInView(true);
+              obs.disconnect();
+            }
+          }, options);
+          obs.observe(el);
+          return () => obs.disconnect();
+        }, [options]);
+        return [ref, inView];
+      };
+
+      // Wrapper para aplicar .reveal/.reveal-in automaticamente
+      const Reveal = ({ children, className = "" }) => {
+        const [ref, inView] = useInView();
+        return (
+          <div
+            ref={ref}
+            className={`reveal ${inView ? "reveal-in" : ""} ${className}`}
+          >
+            {children}
+          </div>
+        );
+      };
+
+      // Counter animado (conta ao entrar na tela)
+      const Counter = ({
+        value,
+        duration = 1200,
+        prefix = "",
+        suffix = "",
+        locale = "pt-BR",
+        minimumFractionDigits = 0,
+        maximumFractionDigits = 0,
+        className = "",
+      }) => {
+        const [ref, inView] = useInView({ threshold: 0.3 });
+        const [display, setDisplay] = useState(0);
+        const fromRef = useRef(0);
+        const startRef = useRef(null);
+        const rafRef = useRef();
+
+        useEffect(() => {
+          if (!inView) return;
+          cancelAnimationFrame(rafRef.current);
+          startRef.current = null;
+          fromRef.current = 0;
+          const step = (ts) => {
+            if (!startRef.current) startRef.current = ts;
+            const p = Math.min(1, (ts - startRef.current) / duration);
+            // easeOutCubic
+            const eased = 1 - Math.pow(1 - p, 3);
+            const current = fromRef.current + (value - fromRef.current) * eased;
+            setDisplay(current);
+            if (p < 1) rafRef.current = requestAnimationFrame(step);
+          };
+          rafRef.current = requestAnimationFrame(step);
+          return () => cancelAnimationFrame(rafRef.current);
+        }, [inView, value, duration]);
+
+        return (
+          <span ref={ref} className={className}>
+            {prefix}
+            {display.toLocaleString(locale, {
+              minimumFractionDigits,
+              maximumFractionDigits,
+            })}
+            {suffix}
+          </span>
+        );
+      };
 
       // Componente Header
       const Header = () => (
@@ -1744,7 +1859,7 @@
 
           {/* Hero 2:1 */}
           <FitImage
-            src="https://placehold.co/1000x500?text=Grafico+Desvalorizacao+Real"
+            src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FdolarizacaoSolucaoValoriq.png?alt=media&token=9054f355-4517-4b41-b572-d00410867db9"
             alt="Gráfico de desvalorização do Real vs Dólar"
             ratio="2/1"
             className="mb-8 transition-transform duration-300 hover:scale-105"
@@ -1753,13 +1868,13 @@
           {/* Secundárias 5:3 */}
           <div className="flex flex-col sm:flex-row gap-8 w-full justify-center">
             <FitImage
-              src="https://placehold.co/500x300?text=Evolucao+Rentabilidade+Avenue"
+              src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FevolucaoRentabilidade.png?alt=media&token=25821b0f-3910-4b94-80df-fd47b6577ed7"
               alt="Evolução de rentabilidade"
               ratio="5/3"
               className="w-full sm:w-1/2 transition-transform duration-300 hover:scale-105"
             />
             <FitImage
-              src="https://placehold.co/500x300?text=Informacoes+Jurisdicao+e+Custodiante"
+              src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FcontaOffShore.png?alt=media&token=f7935583-2f6b-4f10-9e71-8e572a4d6e3e"
               alt="Jurisdicao, regulamentação e custodiante"
               ratio="5/3"
               className="w-full sm:w-1/2 transition-transform duration-300 hover:scale-105"
@@ -1810,7 +1925,7 @@
             </p>
 
             <FitImage
-              src="https://placehold.co/800x400?text=Imagem+Saving"
+              src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2Fsaving.png?alt=media&token=92f2b922-69d8-4e0a-be60-592811eed441"
               alt="Saving em dólares"
               ratio="2/1"
               className="mb-8 transition-transform duration-300 hover:scale-105"
@@ -1885,7 +2000,7 @@
             </p>
 
             <FitImage
-              src="https://placehold.co/800x400?text=Imagem+Investment"
+              src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2Finvestment.png?alt=media&token=03584c29-18dd-4c0a-ae2e-1c70fd24fb2f"
               alt="Investment - Aporte único"
               ratio="2/1"
               className="mb-8 transition-transform duration-300 hover:scale-105"
@@ -1941,15 +2056,16 @@
       const FitImage = ({
         src,
         alt = "",
-        ratio = "16/9", // string "L/H" ou número (ex.: 1.7778)
+        ratio = "16/9", // "L/H" ou número
         className = "",
-        mode = "contain", // "contain" (padrão) ou "cover"
+        mode = "contain",
       }) => {
-        // calcula o padding-top dinamicamente
-        let paddingTop = "56.25%"; // fallback 16/9
-        if (typeof ratio === "number" && ratio > 0) {
+        const [loaded, setLoaded] = useState(false);
+
+        let paddingTop = "56.25%"; // 16/9
+        if (typeof ratio === "number" && ratio > 0)
           paddingTop = `${(1 / ratio) * 100}%`;
-        } else if (typeof ratio === "string" && ratio.includes("/")) {
+        else if (typeof ratio === "string" && ratio.includes("/")) {
           const [w, h] = ratio.split("/").map(Number);
           if (w > 0 && h > 0) paddingTop = `${(h / w) * 100}%`;
         }
@@ -1959,11 +2075,19 @@
             className={`relative w-full rounded-xl shadow-lg bg-white overflow-hidden ${className}`}
             style={{ paddingTop }}
           >
+            {!loaded && (
+              <div className="absolute inset-0 shimmer bg-slate-200" />
+            )}
             <img
               src={src}
               alt={alt}
-              className="absolute inset-0 w-full h-full"
-              style={{ objectFit: mode }}
+              className="absolute inset-0 w-full h-full transition-transform duration-300 hover:scale-[1.02]"
+              style={{
+                objectFit: mode,
+                opacity: loaded ? 1 : 0,
+                transition: "opacity .4s ease",
+              }}
+              onLoad={() => setLoaded(true)}
               loading="lazy"
               decoding="async"
             />
@@ -1974,6 +2098,11 @@
       // Componente Principal da Aplicação
       function App() {
         const [currentPage, setCurrentPage] = useState("quem-somos");
+
+        // scrolla para o topo a cada navegação
+        useEffect(() => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, [currentPage]);
 
         const renderPage = () => {
           switch (currentPage) {
@@ -2003,7 +2132,6 @@
               return <Saving />;
             case "investment":
               return <Investment />;
-
             default:
               return <QuemSomos />;
           }
@@ -2017,7 +2145,11 @@
               <div className="flex flex-row gap-6">
                 <Sidebar activePage={currentPage} onNavigate={setCurrentPage} />
                 <div className="flex-1 min-w-0">
-                  <main className="bg-white p-6 sm:p-8 rounded-xl shadow-lg min-h-[700px] w-full relative">
+                  {/* page-card aplica a animação de entrada a cada troca de aba */}
+                  <main
+                    key={currentPage}
+                    className="page-card bg-white p-6 sm:p-8 rounded-xl shadow-lg min-h-[700px] w-full relative"
+                  >
                     {renderPage()}
                   </main>
                 </div>
