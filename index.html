@@ -438,6 +438,7 @@
   .reveal, .page-card, .timeline-stripes, .pulse-ring, .content-animation { animation:none !important; transition:none !important; }
 }
   
+  
 
           `}</style>
       );
@@ -723,6 +724,14 @@
               Essa história está só começando. E será construída, como sempre
               foi, lado a lado com pessoas que acreditam no poder de transformar
               vidas por meio da inteligência financeira.
+            </p>
+            <p>
+              A Valoriq nasceu para desafiar o modelo tradicional de assessoria.
+              Com tecnologia própria e consultoria humana, ajuda brasileiros a
+              organizar finanças e realizar sonhos.
+              <br />
+              Hoje, é referência em inteligência financeira com propósito e
+              resultados reais.
             </p>
           </div>
         </div>
@@ -1335,6 +1344,7 @@
         );
       };
 
+      // ============ PREVIDÊNCIA IMOBILIÁRIA NA PRÁTICA (mantido; sem imagens) ============
       const PrevidenciaImobiliariaNaPratica = () => (
         <div className="content-animation">
           <h2 className="text-4xl font-bold text-center mb-2 text-wk-text-primary">
@@ -1375,80 +1385,49 @@
                 acumular um bem a cada 5 anos.
               </p>
               <div className="mt-6 space-y-4">
-                <div className="flex items-center text-gray-700 text-lg font-semibold">
-                  <svg
-                    className="w-6 h-6 mr-3 text-wk-vibrant-blue flex-shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
+                {[
+                  "5 anos - 1 imóvel",
+                  "10 anos - 2 imóveis",
+                  "15 anos - 3 imóveis",
+                  "20 anos - 4 imóveis",
+                ].map((t, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center text-gray-700 text-lg font-semibold"
                   >
-                    <path
-                      fillRule="evenodd"
-                      d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                  <span>5 anos - 1 imóvel</span>
-                </div>
-                <div className="flex items-center text-gray-700 text-lg font-semibold">
-                  <svg
-                    className="w-6 h-6 mr-3 text-wk-vibrant-blue flex-shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                  <span>10 anos - 2 imóveis</span>
-                </div>
-                <div className="flex items-center text-gray-700 text-lg font-semibold">
-                  <svg
-                    className="w-6 h-6 mr-3 text-wk-vibrant-blue flex-shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                  <span>15 anos - 3 imóveis</span>
-                </div>
-                <div className="flex items-center text-gray-700 text-lg font-semibold">
-                  <svg
-                    className="w-6 h-6 mr-3 text-wk-vibrant-blue flex-shrink-0"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                  <span>20 anos - 4 imóveis</span>
-                </div>
+                    <svg
+                      className="w-6 h-6 mr-3 text-wk-vibrant-blue flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
+                        clipRule="evenodd"
+                      ></path>
+                    </svg>
+                    <span>{t}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       );
 
+      // ============ PREVIDÊNCIA IMOBILIÁRIA (16:9) ============
       const PrevidenciaImobiliaria = () => {
-        // --- Inputs (pode virar props futuramente)
+        // Inputs
         const parcelaMensal = 3357;
         const valorCredito = 1_000_000;
         const idadeContratacao = 29;
-        const anosTeoricaContemplacao = 4; // 29 + 4 = 33
+        const anosTeoricaContemplacao = 4;
         const valorLanceProprio = 300_000;
         const valorLanceEmbutido = 300_000;
         const parcelaPosContemplacao = 3138.45;
         const taxaAnualAluguel = 0.08;
 
-        // --- Derivados
+        // Derivados
         const idadeTeoricaContemplacao =
           idadeContratacao + anosTeoricaContemplacao;
         const valorCreditoLiquido = valorCredito - valorLanceEmbutido;
@@ -1472,12 +1451,14 @@
               compromisso.
             </p>
 
-            {/* Hero */}
             <FitImage
               src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FprevidenciaImobiliaria.png?alt=media&token=b212998e-8d6f-4275-8c61-747f61d9289e"
               alt="Fluxo da Previdência Imobiliária"
               ratio="16/9"
-              className="mb-8 transition-transform duration-300 hover:scale-105"
+              mode="contain"
+              maxH="540px"
+              className="mb-6 sm:mb-8"
+              clickToOpen
             />
 
             {/* Cards principais */}
@@ -1490,7 +1471,7 @@
                   className="mt-1 text-2xl font-extrabold"
                   style={{ color: "var(--wk-vibrant-blue)" }}
                 >
-                  R${" "}
+                  R{"$ "}
                   {parcelaMensal.toLocaleString("pt-BR", {
                     minimumFractionDigits: 2,
                   })}
@@ -1508,7 +1489,7 @@
                   className="mt-1 text-2xl font-extrabold"
                   style={{ color: "var(--wk-dark-blue)" }}
                 >
-                  R${" "}
+                  R{"$ "}
                   {valorCredito.toLocaleString("pt-BR", {
                     minimumFractionDigits: 2,
                   })}
@@ -1603,7 +1584,7 @@
                       Aluguel mensal estimado
                     </p>
                     <p className="text-2xl font-extrabold text-emerald-600">
-                      R${" "}
+                      R{"$ "}
                       {rendaMensalAluguel.toLocaleString("pt-BR", {
                         minimumFractionDigits: 2,
                       })}
@@ -1618,7 +1599,7 @@
                       className="text-2xl font-extrabold"
                       style={{ color: "var(--wk-vibrant-blue)" }}
                     >
-                      R${" "}
+                      R{"$ "}
                       {parcelaPosContemplacao.toLocaleString("pt-BR", {
                         minimumFractionDigits: 2,
                       })}
@@ -1656,32 +1637,29 @@
         );
       };
 
+      // ============ PREVIDÊNCIA (atualizado p/ 16:9) ============
       const Previdencia = () => {
         const aportesAnuais = 24_000;
         const idadeContratacao = 29;
         const tempoContribuicao = 5;
         const idadeFinalContribuicao = idadeContratacao + tempoContribuicao;
         const tempoAteRetirada = 10;
-        const taxaAnual = 0.08; // 8% a.a.
+        const taxaAnual = 0.08;
 
-        // Acumulação durante as contribuições
         let valorAcumuladoContribuicao = 0;
         for (let i = 0; i < tempoContribuicao; i++) {
           valorAcumuladoContribuicao +=
             aportesAnuais * Math.pow(1 + taxaAnual, tempoContribuicao - i);
         }
-
-        // Crescimento após parar de aportar
         const valorTotalAcumulado =
           valorAcumuladoContribuicao *
           Math.pow(1 + taxaAnual, tempoAteRetirada);
-
-        const valorRetiradasAnuais = valorTotalAcumulado * 0.1; // 10%
+        const valorRetiradasAnuais = valorTotalAcumulado * 0.1;
 
         return (
           <div className="content-animation">
             <h2 className="text-4xl font-bold text-center mb-2">Previdência</h2>
-            <p className="text-center text-gray-500 mb-8">
+            <p className="text-center text-gray-500 mb-6 sm:mb-8">
               Aporte por {tempoContribuicao} anos, deixa render{" "}
               {tempoAteRetirada} anos e cria renda.
             </p>
@@ -1690,12 +1668,15 @@
               src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2Fprevidencia.png?alt=media&token=fe65f858-b989-4643-8091-bd515d08d6fd"
               alt="Estratégia de Previdência"
               ratio="16/9"
-              className="mb-8 transition-transform duration-300 hover:scale-105"
+              mode="contain"
+              maxH="540px"
+              className="mb-6 sm:mb-8"
+              clickToOpen
             />
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
               {/* Stats */}
-              <div className="w-full bg-white p-6 rounded-xl shadow-md border">
+              <div className="w-full bg-white p-5 sm:p-6 rounded-xl shadow-md border">
                 {[
                   [
                     "Aportes anuais",
@@ -1744,13 +1725,12 @@
                 </div>
               </div>
 
-              {/* Barras de progresso da jornada */}
-              <div className="w-full bg-white p-6 rounded-xl shadow-md border">
+              {/* Jornada */}
+              <div className="w-full bg-white p-5 sm:p-6 rounded-xl shadow-md border">
                 <h3 className="font-bold text-lg mb-4">
                   Jornada da estratégia
                 </h3>
 
-                {/* Contribuição */}
                 <p className="text-sm font-semibold text-gray-600 mb-1">
                   Fase 1 — Contribuição ({tempoContribuicao} anos)
                 </p>
@@ -1768,7 +1748,6 @@
                   />
                 </div>
 
-                {/* Rendimento */}
                 <p className="text-sm font-semibold text-gray-600 mb-1">
                   Fase 2 — Rendimento ({tempoAteRetirada} anos)
                 </p>
@@ -1799,6 +1778,7 @@
         );
       };
 
+      // ============ PREVIDÊNCIA PRIVADA (16:9 nas artes) ============
       const PrevidenciaPrivada = () => (
         <div className="content-animation">
           <h2 className="text-4xl font-bold text-center mb-2">
@@ -1809,31 +1789,35 @@
           </p>
 
           <div className="flex flex-col items-center gap-8">
-            {/* Duas imagens lado a lado (16:10) */}
-            <div className="flex flex-col sm:flex-row gap-8 w-full justify-center">
+            <div className="flex flex-col sm:flex-row gap-8 w-full justify-center items-stretch">
               <FitImage
                 src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FporQuePrevidenciaPrivada.png?alt=media&token=707044d6-1b3b-4e78-b8ad-d636264ca34f"
                 alt="Previdência Privada - Vantagens"
-                ratio="16/10"
-                className="w-full sm:w-1/2 transition-transform duration-300 hover:scale-105"
+                ratio="16/9"
+                mode="contain"
+                maxH="420px"
+                hoverEffect="none"
+                clickToOpen
               />
               <FitImage
                 src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FVGBL-PGBL.png?alt=media&token=0fd0c678-7c87-4a5c-ad77-d6a38de31502"
                 alt="Previdência Privada - Comparativo"
-                ratio="16/10"
-                className="w-full sm:w-1/2 transition-transform duration-300 hover:scale-105"
+                ratio="16/9"
+                mode="contain"
+                maxH="420px"
+                clickToOpen
               />
             </div>
 
-            {/* Hero 2:1 */}
             <FitImage
               src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FtabelaTipoFundo.png?alt=media&token=55b3bb73-d663-435c-9876-971715509478"
-              alt="Previdência Privada - Estrutura"
-              ratio="2/1"
-              className="w-full transition-transform duration-300 hover:scale-105"
+              alt="Previdência Privada - Estrutura de fundos"
+              ratio="16/9"
+              mode="contain"
+              maxH="420px"
+              clickToOpen
             />
 
-            {/* Chips informativos */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
               <div className="px-4 py-3 rounded-lg bg-blue-50 text-blue-700 font-semibold text-sm text-center">
                 Portabilidade entre planos
@@ -1849,6 +1833,7 @@
         </div>
       );
 
+      // ============ DOLARIZAÇÃO (todas as artes 16:9) ============
       const Dolarizacao = () => (
         <div className="content-animation">
           <h2 className="text-4xl font-bold text-center mb-2">Dolarização</h2>
@@ -1857,31 +1842,33 @@
             compra.
           </p>
 
-          {/* Hero 2:1 */}
-          <FitImage
-            src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FdolarizacaoSolucaoValoriq.png?alt=media&token=9054f355-4517-4b41-b572-d00410867db9"
-            alt="Gráfico de desvalorização do Real vs Dólar"
-            ratio="2/1"
-            className="mb-8 transition-transform duration-300 hover:scale-105"
-          />
-
-          {/* Secundárias 5:3 */}
-          <div className="flex flex-col sm:flex-row gap-8 w-full justify-center">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 gap-6">
+            <FitImage
+              src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FdolarizacaoSolucaoValoriq.png?alt=media&token=9054f355-4517-4b41-b572-d00410867db9"
+              alt="Dolarização - visão geral"
+              ratio="16/9"
+              mode="contain"
+              maxH="480px"
+              clickToOpen
+            />
             <FitImage
               src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FevolucaoRentabilidade.png?alt=media&token=25821b0f-3910-4b94-80df-fd47b6577ed7"
               alt="Evolução de rentabilidade"
-              ratio="5/3"
-              className="w-full sm:w-1/2 transition-transform duration-300 hover:scale-105"
+              ratio="16/9"
+              mode="contain"
+              maxH="480px"
+              clickToOpen
             />
             <FitImage
               src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2FcontaOffShore.png?alt=media&token=f7935583-2f6b-4f10-9e71-8e572a4d6e3e"
-              alt="Jurisdicao, regulamentação e custodiante"
-              ratio="5/3"
-              className="w-full sm:w-1/2 transition-transform duration-300 hover:scale-105"
+              alt="Conta offshore: jurisdição, regulação e custodiante"
+              ratio="16/9"
+              mode="contain"
+              maxH="480px"
+              clickToOpen
             />
           </div>
 
-          {/* Chips */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8">
             <div className="px-4 py-3 rounded-lg bg-sky-50 text-sky-700 font-semibold text-sm text-center">
               Acesso a setores globais
@@ -1896,157 +1883,235 @@
         </div>
       );
 
+      // ============ SAVING (16:9) ============
       const Saving = () => {
         const valorAportesAnuais = 12_000; // USD
         const idadeContratacao = 29;
         const tempoContribuicao = 15;
         const idadeFinalContribuicao = idadeContratacao + tempoContribuicao;
         const taxaAnual = 0.08; // 8% a.a.
-        const tempoRetiradas = 20;
+        const tempoCrescimento = 20;
 
-        // Acumulação durante contribuições
         let valorAcumuladoContribuicao = 0;
         for (let i = 0; i < tempoContribuicao; i++) {
           valorAcumuladoContribuicao +=
             valorAportesAnuais * Math.pow(1 + taxaAnual, tempoContribuicao - i);
         }
-
-        // Crescimento até a fase de retiradas
         const valorTotalAcumulado =
-          valorAcumuladoContribuicao * Math.pow(1 + taxaAnual, tempoRetiradas);
+          valorAcumuladoContribuicao *
+          Math.pow(1 + taxaAnual, tempoCrescimento);
+        const valorRetiradasAnuais = valorTotalAcumulado * 0.08;
 
-        const valorRetiradasAnuais = valorTotalAcumulado * 0.08; // 8% ao ano
+        const fmtUSD = (n) =>
+          `US$ ${n.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}`;
 
         return (
           <div className="content-animation">
             <h2 className="text-4xl font-bold text-center mb-2">Saving</h2>
-            <p className="text-center text-gray-500 mb-8">
-              Aporte anual em USD com foco de longo prazo.
+            <p className="text-center text-gray-500 mb-6 sm:mb-8">
+              Aporte anual em moeda forte com foco de longo prazo.
             </p>
 
             <FitImage
               src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2Fsaving.png?alt=media&token=92f2b922-69d8-4e0a-be60-592811eed441"
               alt="Saving em dólares"
-              ratio="2/1"
-              className="mb-8 transition-transform duration-300 hover:scale-105"
+              ratio="16/9"
+              mode="contain"
+              maxH="480px"
+              className="mb-6 sm:mb-8"
+              clickToOpen
             />
 
-            <div className="w-full bg-white p-6 rounded-xl shadow-md border">
-              {[
-                [
-                  "Valor dos aportes anuais",
-                  `$ ${valorAportesAnuais.toLocaleString("en-US")}`,
-                ],
-                ["Idade na contratação", `${idadeContratacao} anos`],
-                [
-                  "Tempo de contribuição",
-                  `${tempoContribuicao} anos (${idadeFinalContribuicao} anos)`,
-                ],
-                [
-                  "Valor acumulado (após contribuições)",
-                  `$ ${valorAcumuladoContribuicao.toLocaleString("en-US", {
-                    maximumFractionDigits: 2,
-                  })}`,
-                ],
-                ["Crescimento sem novos aportes", `${tempoRetiradas} anos`],
-                [
-                  "Valor total acumulado",
-                  `$ ${valorTotalAcumulado.toLocaleString("en-US", {
-                    maximumFractionDigits: 2,
-                  })}`,
-                ],
-                [
-                  "Retiradas anuais estimadas (8%)",
-                  `$ ${valorRetiradasAnuais.toLocaleString("en-US", {
-                    maximumFractionDigits: 2,
-                  })}`,
-                ],
-              ].map(([label, value], idx) => (
-                <div
-                  key={idx}
-                  className={`flex items-center justify-between py-3 ${
-                    idx < 6 ? "border-b" : ""
-                  }`}
-                >
-                  <span className="text-gray-600 font-semibold">{label}:</span>
-                  <span className="text-lg font-bold">{value}</span>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+              <div className="w-full bg-white p-6 rounded-xl shadow-md border">
+                {[
+                  ["Aportes anuais", fmtUSD(valorAportesAnuais)],
+                  ["Idade na contratação", `${idadeContratacao} anos`],
+                  [
+                    "Tempo de contribuição",
+                    `${tempoContribuicao} anos (até ${idadeFinalContribuicao})`,
+                  ],
+                  [
+                    "Valor acumulado (após contribuições)",
+                    fmtUSD(valorAcumuladoContribuicao),
+                  ],
+                  ["Crescimento sem novos aportes", `${tempoCrescimento} anos`],
+                  ["Valor total acumulado", fmtUSD(valorTotalAcumulado)],
+                  [
+                    "Retiradas anuais estimadas (8%)",
+                    fmtUSD(valorRetiradasAnuais),
+                  ],
+                ].map(([label, value], idx) => (
+                  <div
+                    key={idx}
+                    className={`flex items-center justify-between py-3 ${
+                      idx < 6 ? "border-b" : ""
+                    }`}
+                  >
+                    <span className="text-gray-600 font-semibold">
+                      {label}:
+                    </span>
+                    <span className="text-lg font-bold">{value}</span>
+                  </div>
+                ))}
+                <div className="mt-4 text-xs text-gray-500">
+                  *Cenário em USD para proteção cambial; valores ilustrativos.
                 </div>
-              ))}
-              <div className="mt-4 text-xs text-gray-500">
-                *Cenário em USD para proteção cambial; valores ilustrativos.
+              </div>
+
+              <div className="w-full bg-white p-6 rounded-xl shadow-md border">
+                <h3 className="font-bold text-lg mb-4">
+                  Jornada da estratégia
+                </h3>
+
+                <p className="text-sm font-semibold text-gray-600 mb-1">
+                  Fase 1 — Contribuição ({tempoContribuicao} anos)
+                </p>
+                <div className="h-3 rounded-full bg-slate-200 overflow-hidden mb-5">
+                  <div
+                    className="h-full"
+                    style={{
+                      width: "100%",
+                      transformOrigin: "left",
+                      animation:
+                        "grow 1.2s cubic-bezier(0.25,1,0.5,1) forwards",
+                      background:
+                        "linear-gradient(90deg, var(--wk-dark-blue), var(--wk-vibrant-blue))",
+                    }}
+                  />
+                </div>
+
+                <p className="text-sm font-semibold text-gray-600 mb-1">
+                  Fase 2 — Crescimento (sem novos aportes) ({tempoCrescimento}{" "}
+                  anos)
+                </p>
+                <div className="h-3 rounded-full bg-slate-200 overflow-hidden mb-4">
+                  <div
+                    className="h-full"
+                    style={{
+                      width: "100%",
+                      transformOrigin: "left",
+                      animation:
+                        "grow 1.2s 0.15s cubic-bezier(0.25,1,0.5,1) forwards",
+                      background: "linear-gradient(90deg, #10b981, #34d399)",
+                    }}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 font-semibold text-sm">
+                    Disciplina em USD
+                  </div>
+                  <div className="px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-sm">
+                    Retirada sustentável (8%)
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         );
       };
 
+      // ============ INVESTMENT (16:9) ============
       const Investment = () => {
         const valorAporteUnico = 200_000; // USD
         const idadeContratacao = 29;
         const tempoRendendo = 5;
-        const taxaAnual = 0.08; // 8% a.a.
+        const taxaAnual = 0.08;
 
-        const valorAcumuladoApos2Anos =
-          valorAporteUnico * Math.pow(1 + taxaAnual, 2);
+        const valorAos2Anos = valorAporteUnico * Math.pow(1 + taxaAnual, 2);
         const valorTotalAcumulado =
           valorAporteUnico * Math.pow(1 + taxaAnual, tempoRendendo);
-        const valorRetiradasAnuais = valorTotalAcumulado * 0.08; // 8%
+        const valorRetiradasAnuais = valorTotalAcumulado * 0.08;
+
+        const fmtUSD = (n) =>
+          `US$ ${n.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}`;
 
         return (
           <div className="content-animation">
             <h2 className="text-4xl font-bold text-center mb-2">Investment</h2>
-            <p className="text-center text-gray-500 mb-8">
+            <p className="text-center text-gray-500 mb-6 sm:mb-8">
               Aporte único com crescimento composto.
             </p>
 
             <FitImage
               src="https://firebasestorage.googleapis.com/v0/b/financial-independence-planner.appspot.com/o/valoriq-github-blog%2Finvestment.png?alt=media&token=03584c29-18dd-4c0a-ae2e-1c70fd24fb2f"
               alt="Investment - Aporte único"
-              ratio="2/1"
-              className="mb-8 transition-transform duration-300 hover:scale-105"
+              ratio="16/9"
+              mode="contain"
+              maxH="480px"
+              className="mb-6 sm:mb-8"
+              clickToOpen
             />
 
-            <div className="w-full bg-white p-6 rounded-xl shadow-md border">
-              {[
-                [
-                  "Valor do aporte único",
-                  `$ ${valorAporteUnico.toLocaleString("en-US")}`,
-                ],
-                ["Idade na contratação", `${idadeContratacao} anos`],
-                [
-                  "Valor acumulado aos",
-                  `${
-                    idadeContratacao + 2
-                  } anos ($ ${valorAcumuladoApos2Anos.toLocaleString("en-US", {
-                    maximumFractionDigits: 2,
-                  })})`,
-                ],
-                ["Período até início das retiradas", `${tempoRendendo} anos`],
-                [
-                  "Valor total acumulado",
-                  `$ ${valorTotalAcumulado.toLocaleString("en-US", {
-                    maximumFractionDigits: 2,
-                  })}`,
-                ],
-                [
-                  "Retiradas anuais estimadas (8%)",
-                  `$ ${valorRetiradasAnuais.toLocaleString("en-US", {
-                    maximumFractionDigits: 2,
-                  })}`,
-                ],
-              ].map(([label, value], idx) => (
-                <div
-                  key={idx}
-                  className={`flex items-center justify-between py-3 ${
-                    idx < 4 ? "border-b" : ""
-                  }`}
-                >
-                  <span className="text-gray-600 font-semibold">{label}:</span>
-                  <span className="text-lg font-bold">{value}</span>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+              <div className="w-full bg-white p-6 rounded-xl shadow-md border">
+                {[
+                  ["Valor do aporte único", fmtUSD(valorAporteUnico)],
+                  ["Idade na contratação", `${idadeContratacao} anos`],
+                  [
+                    `Valor acumulado aos ${idadeContratacao + 2} anos`,
+                    fmtUSD(valorAos2Anos),
+                  ],
+                  ["Período até início das retiradas", `${tempoRendendo} anos`],
+                  ["Valor total acumulado", fmtUSD(valorTotalAcumulado)],
+                  [
+                    "Retiradas anuais estimadas (8%)",
+                    fmtUSD(valorRetiradasAnuais),
+                  ],
+                ].map(([label, value], idx) => (
+                  <div
+                    key={idx}
+                    className={`flex items-center justify-between py-3 ${
+                      idx < 5 ? "border-b" : ""
+                    }`}
+                  >
+                    <span className="text-gray-600 font-semibold">
+                      {label}:
+                    </span>
+                    <span className="text-lg font-bold">{value}</span>
+                  </div>
+                ))}
+                <div className="mt-4 text-xs text-gray-500">
+                  *Valores ilustrativos com taxa constante; uso didático.
                 </div>
-              ))}
-              <div className="mt-4 text-xs text-gray-500">
-                *Valores ilustrativos com taxa constante; uso didático.
+              </div>
+
+              <div className="w-full bg-white p-6 rounded-xl shadow-md border">
+                <h3 className="font-bold text-lg mb-4">
+                  Jornada da estratégia
+                </h3>
+
+                <p className="text-sm font-semibold text-gray-600 mb-1">
+                  Fase única — Crescimento ({tempoRendendo} anos)
+                </p>
+                <div className="h-3 rounded-full bg-slate-200 overflow-hidden mb-4">
+                  <div
+                    className="h-full"
+                    style={{
+                      width: "100%",
+                      transformOrigin: "left",
+                      animation:
+                        "grow 1.2s cubic-bezier(0.25,1,0.5,1) forwards",
+                      background: "linear-gradient(90deg, #10b981, #34d399)",
+                    }}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 font-semibold text-sm">
+                    Aporte único (US$)
+                  </div>
+                  <div className="px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-sm">
+                    Retirada sustentável (8%)
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2056,44 +2121,113 @@
       const FitImage = ({
         src,
         alt = "",
-        ratio = "16/9", // "L/H" ou número
+        ratio = "auto", // "auto" usa o aspecto real da imagem
         className = "",
         mode = "contain",
+        maxH,
+        clickToOpen = false,
       }) => {
-        const [loaded, setLoaded] = useState(false);
+        const [loaded, setLoaded] = React.useState(false);
+        const [intrinsic, setIntrinsic] = React.useState(null);
+        const [open, setOpen] = React.useState(false);
 
-        let paddingTop = "56.25%"; // 16/9
-        if (typeof ratio === "number" && ratio > 0)
-          paddingTop = `${(1 / ratio) * 100}%`;
-        else if (typeof ratio === "string" && ratio.includes("/")) {
-          const [w, h] = ratio.split("/").map(Number);
-          if (w > 0 && h > 0) paddingTop = `${(h / w) * 100}%`;
-        }
+        const computedRatio = React.useMemo(() => {
+          if (ratio === "auto" && intrinsic) return intrinsic;
+          if (typeof ratio === "number") return ratio;
+          if (typeof ratio === "string" && ratio.includes("/")) {
+            const [w, h] = ratio.split("/").map(Number);
+            if (w > 0 && h > 0) return w / h;
+          }
+          return 16 / 9; // fallback
+        }, [ratio, intrinsic]);
+
+        React.useEffect(() => {
+          const onKey = (e) => e.key === "Escape" && setOpen(false);
+          if (open) window.addEventListener("keydown", onKey);
+          return () => window.removeEventListener("keydown", onKey);
+        }, [open]);
+
+        const handleKeyDown = (e) => {
+          if (!clickToOpen) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setOpen(true);
+          }
+        };
 
         return (
-          <div
-            className={`relative w-full rounded-xl shadow-lg bg-white overflow-hidden ${className}`}
-            style={{ paddingTop }}
-          >
-            {!loaded && (
-              <div className="absolute inset-0 shimmer bg-slate-200" />
-            )}
-            <img
-              src={src}
-              alt={alt}
-              className="absolute inset-0 w-full h-full transition-transform duration-300 hover:scale-[1.02]"
-              style={{
-                objectFit: mode,
-                opacity: loaded ? 1 : 0,
-                transition: "opacity .4s ease",
-              }}
-              onLoad={() => setLoaded(true)}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          <>
+            <div
+              role={clickToOpen ? "button" : undefined}
+              tabIndex={clickToOpen ? 0 : undefined}
+              aria-label={
+                clickToOpen ? "Abrir imagem em tela cheia" : undefined
+              }
+              className={`relative w-full rounded-xl shadow-lg bg-white overflow-hidden ${className} ${
+                clickToOpen ? "cursor-zoom-in" : ""
+              }`}
+              style={{ aspectRatio: `${computedRatio}`, maxHeight: maxH }}
+              onClick={() => clickToOpen && setOpen(true)}
+              onKeyDown={handleKeyDown}
+            >
+              {!loaded && (
+                <div className="absolute inset-0 shimmer bg-slate-200" />
+              )}
+              <img
+                src={src}
+                alt={alt}
+                className="absolute inset-0 w-full h-full transition-opacity"
+                style={{ objectFit: mode, opacity: loaded ? 1 : 0 }}
+                onLoad={(e) => {
+                  const w = e.currentTarget.naturalWidth;
+                  const h = e.currentTarget.naturalHeight;
+                  if (w && h && ratio === "auto") setIntrinsic(w / h);
+                  setLoaded(true);
+                }}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+            </div>
+
+            {clickToOpen &&
+              open &&
+              ReactDOM.createPortal(
+                <div
+                  className="fixed inset-0 z-[9999] bg-black/70 p-4 flex items-center justify-center"
+                  onClick={() => setOpen(false)}
+                  role="dialog"
+                  aria-modal="true"
+                >
+                  <button
+                    onClick={() => setOpen(false)}
+                    className="absolute top-4 right-4 rounded-full bg-white/90 hover:bg-white text-gray-800 px-3 py-1.5 font-bold shadow"
+                    aria-label="Fechar"
+                  >
+                    ✕
+                  </button>
+                  <img
+                    src={src}
+                    alt={alt}
+                    className="max-w-[95vw] max-h-[90vh] object-contain rounded-lg shadow-2xl"
+                    onClick={(e) => e.stopPropagation()}
+                    draggable={false}
+                  />
+                </div>,
+                document.body
+              )}
+          </>
         );
       };
+
+      // === Helpers financeiros (série de pagamentos e capital único) ===
+      const fvSerie = (A, r, n, { due = false } = {}) => {
+        if (n <= 0) return 0;
+        if (r === 0) return A * n;
+        const factor = ((1 + r) ** n - 1) / r; // aportes no FIM do período
+        return A * factor * (due ? 1 + r : 1); // due=true => INÍCIO do período
+      };
+      const fvLump = (pv, r, n) => pv * (1 + r) ** n;
 
       // Componente Principal da Aplicação
       function App() {
